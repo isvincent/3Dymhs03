@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "楊梅高中校園圖誌 · Yangmei Campus Atlas",
+  "short_name": "Campus Atlas",
+  "description": "Explore Yangmei Senior High School in an interactive bilingual 3D campus atlas.",
+  "lang": "zh-Hant-TW",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f1",
+  "theme_color": "#f7f8f3",
+  "categories": ["education", "navigation"],
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

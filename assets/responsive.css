@@ -1,0 +1,145 @@
+.topbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 2vw, 30px);
+  min-height: 62px;
+  height: auto;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.topbar nav { justify-content: flex-end; gap: clamp(7px, 1.65vw, 26px); }
+.topbar nav button { justify-content: center; min-height: 44px; white-space: nowrap; }
+.site-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.site-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid #cdd8c9;
+  border-radius: 6px;
+  background: #f8faf4;
+  padding: 0 9px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-actions button svg { width: 16px; height: 16px; }
+.site-actions .update-ready { border-color: #74946f; background: #e5eedf; }
+.scene-shortcuts { display: contents; }
+.heading { max-width: calc(100% - 46px); }
+.heading-line { flex-wrap: wrap; row-gap: 4px; }
+.install-help { max-width: min(480px, calc(100% - 28px)); max-height: 86dvh; }
+.install-help .dialog-top { gap: 8px; }
+.install-help p { color: #455e4d; line-height: 1.65; }
+.install-help .install-status { border-left: 3px solid #80a27b; padding-left: 12px; color: #325a44; }
+.install-help #applyUpdate { min-height: 44px; }
+footer { padding-bottom: env(safe-area-inset-bottom, 0px); min-height: calc(28px + env(safe-area-inset-bottom, 0px)); }
+
+:lang(en) .brand-en, :lang(en) .heading p { display: none; }
+:lang(en) .brand b { letter-spacing: .015em; font-size: clamp(17px, 2vw, 23px); }
+:lang(en) .heading h1 { font-size: clamp(23px, 2.95vw, 41px); letter-spacing: -.025em; line-height: 1.1; }
+:lang(en) .atlas.focused .heading h1 { font-size: clamp(19px, 2.4vw, 26px); }
+:lang(en) .view-tag { letter-spacing: 0; white-space: nowrap; }
+:lang(en) .marker { max-width: 170px; letter-spacing: 0; }
+.tour-info, .animal-follow > div, .detail-text { min-width: 0; }
+.animal-follow h2 { white-space: normal; }
+.journal-tabs button { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.compare-places button, .season-picker button { min-width: 0; }
+.ground-stops button, .environment-controls button { white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 1050px) {
+  .brand-en { display: none; }
+  .atlas .heading { top: 72px; }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .peek-links { max-width: calc(100% - 76px); flex-wrap: wrap; }
+  .peek-links .photo-peek small, .atlas .map-controls .reset span { display: none; }
+}
+
+@media (max-width: 1050px) {
+  .animal-marker:not([aria-pressed=true]) .animal-marker-name { display: none; }
+  .animal-marker:not([aria-pressed=true]) { padding-inline: 3px; }
+}
+
+@media (max-width: 760px) {
+  .topbar { min-height: 54px; padding-inline: max(10px, env(safe-area-inset-left, 0px)); }
+  .topbar nav { gap: 8px; }
+  .topbar nav button { padding-inline: 4px; }
+  .site-actions .install-label { display: none; }
+  .atlas .top-tools { top: 9px; right: 12px; z-index: 4; }
+  .atlas .heading, .atlas.focused .heading { top: 55px; left: 12px; max-width: calc(100% - 24px); }
+  .atlas .heading-line { gap: 4px 8px; }
+  .atlas .heading h1 { font-size: clamp(28px, 5.8vw, 36px); }
+  :lang(en) .atlas .heading h1 { font-size: clamp(21px, 4.9vw, 32px); }
+  .atlas .scene-shortcuts {
+    position: absolute;
+    top: 139px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .atlas.focused .scene-shortcuts { top: 123px; }
+  .atlas .scene-shortcuts button { pointer-events: auto; min-height: 40px; }
+  .atlas .scene-shortcuts .mobile-index, .atlas .scene-shortcuts .peek-links { position: static; }
+  .atlas .scene-shortcuts .peek-links { display: contents; }
+  .atlas .scene-shortcuts .photo-peek strong { font-size: 11px; white-space: normal; }
+  .atlas .scene-shortcuts .photo-peek img { width: 24px; }
+  .atlas.focused .peek-links .photo-peek, .atlas.ground-mode .scene-shortcuts { display: none; }
+  .atlas .map-controls button { min-height: 37px; min-width: 37px; }
+  .atlas.ground-mode .ground-panel { max-height: 41%; overflow: auto; overscroll-behavior: contain; }
+  .ground-panel .ground-stops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .ground-panel .ground-stops button { padding-inline: 3px; line-height: 1.2; }
+  .tour-info { flex: 1 1 auto; }
+  .tour .timeline { width: min(45%, 235px); flex: 0 0 auto; }
+  .timeline-label > span { white-space: normal; }
+  .journal-tabs { column-gap: 10px; }
+  .install-help { padding: 16px; }
+  aside.details-mode.open { max-height: 41%; overflow: auto; }
+}
+
+@media (max-width: 540px) and (orientation: portrait) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "nav nav";
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .topbar .brand { grid-area: brand; min-height: 48px; }
+  .topbar .site-actions { grid-area: actions; }
+  .topbar nav { grid-area: nav; justify-content: space-between; border-top: 1px solid #e2e7df; }
+  .topbar nav button { min-height: 43px; flex: 1 1 auto; }
+  .site-actions button { min-height: 40px; }
+  .atlas .scene-shortcuts .photo-peek img { display: none; }
+  .atlas .scene-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .atlas.focused:not(.ground-mode) .scene-shortcuts { display: flex; }
+  .atlas .scene-shortcuts button { padding-inline: 7px; }
+  .atlas .scene-shortcuts .photo-peek { justify-content: center; text-align: center; }
+  .atlas:not(.focused) .map-controls { bottom: 125px; }
+  .environment-panel .season-picker button { font-size: 12px; }
+  .ground-panel p { font-size: 12px; }
+  .ground-panel .ground-stops button { font-size: 11px; }
+  .animal-follow { max-width: calc(100% - 24px); }
+  .animal-follow p { overflow-wrap: anywhere; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .topbar { min-height: 45px; }
+  .topbar nav button, .site-actions button { min-height: 40px; }
+  .atlas .heading, .atlas.focused .heading { top: 8px; max-width: min(45%, 380px); }
+  .atlas .heading h1, :lang(en) .atlas .heading h1 { font-size: clamp(17px, 3.7vw, 26px); }
+  :lang(en) .atlas .heading h1 { font-size: clamp(17px, 3vw, 24px); }
+  .atlas .scene-shortcuts, .atlas.focused .scene-shortcuts { top: 81px; }
+  .atlas .scene-shortcuts .photo-peek { display: none; }
+  .atlas.ground-mode .ground-panel { max-height: 49%; }
+  .environment-panel.sun-panel { max-height: calc(100% - 57px); }
+}
